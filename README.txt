@@ -1,5 +1,5 @@
 Uniform average mixing on paths -- preprint and certificates
-Author: Shourya Viren, University of Manchester (shourya.viren@manchester.ac.uk)
+Author: Shourya Viren, University of Manchester (shourya.viren@student.manchester.ac.uk)
 =====================================================================
 
 TO CHECK THE RESULTS, RUN ONE FILE:      sh verify_all.sh
