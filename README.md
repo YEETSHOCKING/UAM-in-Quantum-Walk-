@@ -1,4 +1,4 @@
-# Uniform Average Mixing on Paths — Preprint and Certificates
+# Uniform Average Mixing on Paths (Preprint and Certificates)
 
 **Author:** Shourya Viren, University of Manchester (shourya.viren@student.manchester.ac.uk)
 
