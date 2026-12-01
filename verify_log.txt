@@ -1,0 +1,78 @@
+[0/7] environment and file integrity
+Python 3.12.3 | Linux-6.18.44-fc-v338-x86_64-with-glibc2.39
+python-flint 0.9.0 | FLINT 3.6.0 (includes Arb)
+mpmath 1.3.0
+numpy 2.5.4
+scipy 1.18.1
+sympy 1.14.0
+matplotlib 3.11.2
+SHA-256 checksums OK
+[1/7] exact parity-collision test for 3<=q<=200 (matches Kang's list; R=floor(N^2/4))
+q in [3,200]: disagreements with Kang's collision list: []
+collision-free moduli: 155 ; with R != floor(N^2/4): []
+[2/7] exact algebraic statements (Example 3.2, q=9 relation, independence for q<=120)
+q=12: theta_1-theta_3 = theta_5-theta_6 exactly; parities of s-r are even and odd  [Example 3.2]
+q=9: theta_1 = theta_2 + theta_4 exactly; rank of theta_1..theta_4 is 3, relation vector (1, -1, 0, -1) primitive  [Section 5]
+50 moduli q<=120 in family (K1): positive eigenvalues linearly independent over Q  [Section 5]
+EXACT CHECKS PASSED
+[3/7] P_8 with the Python standard library only (integer interval arithmetic)
+minimum weight enclosure: [0.024579217925461554119847548690437222879551144030181544785157, 0.024579217925461554119847548
+[4/7] second interval library (mpmath.iv): P_8 and P_19
+q=9: all weight enclosures strictly positive: True
+smallest lower endpoint: [0.0245792179254615541198475486904372228795511440301857418559918284201358520958731671116, 0.0245792179254615541198475486904372228795511440301857418559918284201358520958731671116]
+q=20: all weight enclosures strictly positive: True
+smallest lower endpoint: [0.000814011846185851418637066116347648230448690468212668255521787981777873205451520698534, 0.000814011846185851418637066116347648230448690468212668255521787981777873205451520698534]
+[5/7] data of Table 3 and Appendix A (agreement of the three implementations)
+weights listed to 30 decimals; Arb radius 6.52e-300; stdlib max width 3.29e-48; all three agree on >= 57 decimals
+smallest weight certified >= 0.024579217925461554119847548690 | min gap between the 16 frequencies: 0.0419
+[6/7] Arb certificate + direct rigorous matrix-exponential check: P_8 and P_19
+q=9  N=8  frequency classes R=16  atoms K=17  t_max=98.09
+B nonsingular (certified): True
+all weights strictly positive (certified): True
+smallest weight enclosure: [0.0245792179255 +/- 3.85e-14]
+largest enclosure radius:  6.52e-300
+sum of weights: [1.00000000000 +/- 3e-17]
+direct check  max|avg M(t) - J/N| <= 3.892e-300
+q=20  N=19  frequency classes R=90  atoms K=91  t_max=298.53
+B nonsingular (certified): True
+all weights strictly positive (certified): True
+smallest weight enclosure: [0.000814011846186 +/- 1.49e-16]
+largest enclosure radius:  5.85e-269
+sum of weights: [1.00000000000 +/- 3e-17]
+direct check  max|avg M(t) - J/N| <= 2.980e-269
+[7/7] Arb certificate for every certified modulus (several minutes)
+q=20  N=19  frequency classes R=90  atoms K=91  t_max=298.53
+all weights strictly positive (certified): True
+q=25  N=24  frequency classes R=144  atoms K=145  t_max=5983.26
+all weights strictly positive (certified): True
+q=27  N=26  frequency classes R=169  atoms K=170  t_max=5983.26
+all weights strictly positive (certified): True
+q=28  N=27  frequency classes R=182  atoms K=183  t_max=5983.26
+all weights strictly positive (certified): True
+q=33  N=32  frequency classes R=256  atoms K=257  t_max=9972.1
+all weights strictly positive (certified): True
+q=35  N=34  frequency classes R=289  atoms K=290  t_max=9993.68
+all weights strictly positive (certified): True
+q=39  N=38  frequency classes R=361  atoms K=362  t_max=14910.4
+all weights strictly positive (certified): True
+q=40  N=39  frequency classes R=380  atoms K=381  t_max=19987.22
+all weights strictly positive (certified): True
+q=44  N=43  frequency classes R=462  atoms K=463  t_max=29910.32
+all weights strictly positive (certified): True
+q=49  N=48  frequency classes R=576  atoms K=577  t_max=24987.54
+all weights strictly positive (certified): True
+q=50  N=49  frequency classes R=600  atoms K=601  t_max=24925.26
+all weights strictly positive (certified): True
+q=51  N=50  frequency classes R=625  atoms K=626  t_max=24987.54
+all weights strictly positive (certified): True
+q=52  N=51  frequency classes R=650  atoms K=651  t_max=24925.26
+all weights strictly positive (certified): True
+q=55  N=54  frequency classes R=729  atoms K=730  t_max=29985.04
+all weights strictly positive (certified): True
+q=56  N=55  frequency classes R=756  atoms K=757  t_max=29985.04
+all weights strictly positive (certified): True
+q=57  N=56  frequency classes R=784  atoms K=785  t_max=29985.04
+all weights strictly positive (certified): True
+q=9  N=8  frequency classes R=16  atoms K=17  t_max=98.09
+all weights strictly positive (certified): True
+ALL CHECKS PASSED
