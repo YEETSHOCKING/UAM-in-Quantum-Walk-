@@ -179,9 +179,7 @@ The script generates four PDF figures:
 
 All supplied sampling times are exact rational numbers of the form
 
-\[
- t_j = \frac{m_j}{100},
-\]
+$$t_j = \frac{m_j}{100},$$
 
 where the integer numerators \(m_j\) are stored in the corresponding files under `times/`.
 
