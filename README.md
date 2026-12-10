@@ -1,52 +1,73 @@
-# Uniform Average Mixing on Paths (Preprint and Certificates)
+PAPER AND REPOSITORY
 
-**Author:** Shourya Viren, University of Manchester (shourya.viren@student.manchester.ac.uk)
+Preprint: https://arxiv.org/abs/2612.12347
+Repository: https://github.com/YEETSHOCKING/UAM-in-Quantum-Walk/
 
----
+Uniform average mixing on paths
+Author: Shourya Viren
+Affiliation: Department of Physics and Astronomy, University of Manchester, United Kingdom
+Email: shourya.viren@student.manchester.ac.uk
+Manuscript date: December 2026
 
-## Quick Verification
+This archive contains the LaTeX source for the manuscript, its figures, exact
+rational time lists, and the verification programs for the finite results.
 
-To check all results, run a single script:
+ARXIV SOURCE
 
-```bash
-pip install python-flint mpmath
-sh verify_all.sh
-```
+The main file is p8_uam_preprint.tex. The four PDF figures used by the
+manuscript are in figs/. The source is intended to be compiled with pdfLaTeX.
+Run pdflatex twice on p8_uam_preprint.tex to resolve all cross-references.
+The compiled PDF is not included in this source archive; arXiv builds it from
+the submitted source files.
 
-* **Requirements:** Python 3 (`>= 3.9`), `python-flint`, and `mpmath`.
-* **Runtime:** Roughly 10–20 minutes in total (most of the time is spent on step 7).
-* **Output:** Ends with `ALL CHECKS PASSED`; any failure stops immediately with an error message.
-* **Logs & Checksums:** `verify_log.txt` records the output of one complete run (beginning with software versions). `SHA256SUMS.txt` lists checksums of all source files, which `verify_all.sh` verifies first.
+REPRODUCIBILITY
 
-See [CODE_GUIDE.md](CODE_GUIDE.md) for a mapping of which script produces each figure, table, and statement in the paper.
+Requirements for the full verification suite:
+  Python 3.9 or later
+  python-flint 0.9.0 (FLINT 3.6.0, including Arb)
+  mpmath 1.3.0
+  pdflatex
 
----
+Run from this directory:
+  sh verify_all.sh
 
-## Repository Contents
+A successful full run ends with:
+  ALL CHECKS PASSED
 
-### Verification & Certificates
-| File | Description |
-| :--- | :--- |
-| `verify_all.sh` | Runs all verification checks below. |
-| `uam_certificate.py` | Rigorous Arb certificate for any $q$; `--direct` adds a matrix-exponential check. |
-| `p8_stdlib_certificate.py` | $P_8$ certificate using only the Python standard library (outputs `p8_stdlib_output.txt`). |
-| `crosscheck_mpmath.py` | Independent crosscheck using a second interval library (`mpmath.iv`) for small $q$. |
-| `collisions_check.py` | Exact parity-collision test for $3 \le q \le 200$ (matches Kang's list). |
-| `exact_checks.py` | Exact algebraic checks (Example 3.2, $q=9$ relation, independence for $q \le 120$). |
-| `p8_report.py` | Generates data for Table 3 and Appendix A of the paper (writes `p8_report.json`). |
-| `print_environment.py` | Prints the Python and library versions used. |
+The script checks the SHA-256 manifest, exact frequency classes and
+parity-collision results, algebraic identities, interval certificates,
+rational time lists, certificate metadata, and the LaTeX source.
+The numerical search is not needed to verify the results. The exact rational
+time lists are included. The floating-point search weights are not used in
+the proofs; each certificate is rebuilt and checked with interval arithmetic.
 
-### Data & Figures
-| File / Directory | Description |
-| :--- | :--- |
-| `times/times_q*.txt` | Certified time lists: integers $m_j$ where $t_j = m_j / 100$. |
-| `results.json` | Certification output used to generate the paper's tables. |
-| `figs/*.pdf` | The four figures from the paper. |
+The supplied verify_log.txt records a previous complete run of the verification
+suite. The current packaging revision changes only the manuscript date,
+author affiliation/contact details, and two short prose formulations. The
+mathematical statements, numerical certificates, numerical verification
+programs, and time lists are unchanged. The manuscript-data consistency
+script was extended to check the updated date and affiliation as well. See
+LOCAL_VERIFICATION_STATUS.txt for checks performed on this revision and the
+limits of the current environment.
 
-### Optional / Regeneration Scripts
-*(Not needed for verification)*
+CONTENTS
 
-| File | Description |
-| :--- | :--- |
-| `search_times.py`, `export_times.py` | Heuristic search that produced the times and conversion to `times/*.txt` (requires `numpy`, `scipy`). |
-| `collect.py`, `gen_tex.py`, `make_figures.py` | Regenerates `results.json`, the paper's tables, and figures (requires `sympy`, `matplotlib`). |
+  p8_uam_preprint.tex        Main LaTeX manuscript.
+  figs/                      Four PDF figures used by the manuscript.
+  times/                     Exact integer numerators m_j, with t_j=m_j/100.
+  uam_certificate.py         Exact frequency grouping and Arb certificates.
+  p8_stdlib_certificate.py   Independent fixed-point interval certificate.
+  crosscheck_mpmath.py       mpmath.iv interval cross-checks.
+  collisions_check.py        Exact parity-collision checks.
+  exact_checks.py            Exact algebraic identities and rank checks.
+  check_manuscript_data.py   Checks manuscript data, contact details and tables.
+  collect.py, p8_report.py   Recompute certificate metadata.
+  verify_direct_bounds.py    Supplementary rigorous matrix-exponential checks.
+  search_times.py            Heuristic search for candidate supports; not a proof.
+  export_times.py             Converts search output to exact time numerators.
+  make_figures.py             Regenerates the four figures.
+  results.json, p8_report.json  Certificate metadata.
+  CODE_GUIDE.md               Map from paper statements to verification programs.
+  verify_all.sh               Full verification command.
+  verify_log.txt              Output of a previous complete verification run.
+  SHA256SUMS.txt              Checksums of the source and data files.
