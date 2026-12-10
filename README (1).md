@@ -29,11 +29,11 @@ The computational search is used only to identify candidate sampling supports; i
 
 The computational package supports the following finite results:
 
-- A 17-point certificate for uniform average mixing on \(P_8\).
+- A 17-point certificate for uniform average mixing on $P_8$.
 - Further certified path cases, using the exact sampling-time lists supplied in the [`times/`](times/) directory.
 - Exact frequency-class and parity-collision checks over finite ranges.
 - Algebraic identities and finite rank calculations used in the analysis.
-- Independent interval-arithmetic checks of the \(P_8\) certificate.
+- Independent interval-arithmetic checks of the $P_8$ certificate.
 
 The classification up to 63 vertices combines the newly certified cases with previously established positive and negative criteria. The finite computation does **not** establish a classification for arbitrary path sizes.
 
@@ -46,7 +46,7 @@ The files are grouped below by their role in the verification and reproducibilit
 | File | Purpose |
 |---|---|
 | `uam_certificate.py` | Arb-based frequency grouping, matrix construction, and interval certification. Also provides supplementary direct checks. |
-| `p8_stdlib_certificate.py` | Independent \(P_8\) certificate using Python integer fixed-point interval arithmetic and outward rounding. |
+| `p8_stdlib_certificate.py` | Independent $P_8$ certificate using Python integer fixed-point interval arithmetic and outward rounding. |
 | `crosscheck_mpmath.py` | Independent interval linear-system checks using `mpmath.iv`. |
 | `collisions_check.py` | Exact parity-collision classification over a finite range of moduli. |
 | `exact_checks.py` | Exact algebraic identities and finite rank calculations. |
@@ -56,12 +56,12 @@ The files are grouped below by their role in the verification and reproducibilit
 
 | File or directory | Purpose |
 |---|---|
-| `times/` | Exact integer numerators \(m_j\) defining sampling times \(t_j=m_j/100\). |
+| `times/` | Exact integer numerators $m_j$ defining sampling times $t_j = m_j/100$. |
 | `results.json` | Certificate metadata for the supplied certified paths. |
-| `p8_report.json` | Detailed \(P_8\) certificate metadata. |
-| `p8_stdlib_output.txt` | Stored output of the independent standard-library \(P_8\) certificate. |
+| `p8_report.json` | Detailed $P_8$ certificate metadata. |
+| `p8_stdlib_output.txt` | Stored output of the independent standard-library $P_8$ certificate. |
 | `collect.py` | Recomputes certificate metadata from the supplied time lists. |
-| `p8_report.py` | Produces \(P_8\) frequency information, weight enclosures, and interval-width comparisons. |
+| `p8_report.py` | Produces $P_8$ frequency information, weight enclosures, and interval-width comparisons. |
 
 ### Figures and supporting tools
 
@@ -104,13 +104,13 @@ python3 -m pip install matplotlib sympy
 
 Run the commands below from the repository root.
 
-### \(P_8\) fixed-point interval certificate
+### $P_8$ fixed-point interval certificate
 
 ```bash
 python3 p8_stdlib_certificate.py
 ```
 
-### Arb certificate for \(q=9\)
+### Arb certificate for $q=9$
 
 ```bash
 python3 uam_certificate.py 9 times/times_q9.txt
@@ -122,13 +122,13 @@ python3 uam_certificate.py 9 times/times_q9.txt
 python3 uam_certificate.py 9 times/times_q9.txt --direct
 ```
 
-### Independent `mpmath` interval check for \(q=20\)
+### Independent `mpmath` interval check for $q=20$
 
 ```bash
 python3 crosscheck_mpmath.py 20 times/times_q20.txt
 ```
 
-### Exact parity-collision checks through \(q=200\)
+### Exact parity-collision checks through $q=200$
 
 ```bash
 python3 collisions_check.py 200
@@ -140,7 +140,7 @@ python3 collisions_check.py 200
 python3 exact_checks.py
 ```
 
-### \(P_8\) certificate report
+### $P_8$ certificate report
 
 ```bash
 python3 p8_report.py
@@ -170,10 +170,10 @@ The script generates four PDF figures:
 
 | Figure | Output file | Description |
 |---|---|---|
-| 1 | `figs/fig_status.pdf` | Status of the moduli \(3 \leq q \leq 64\). |
-| 2 | `figs/fig_classes_q9.pdf` | The 28 pairs for \(q=9\) and their 16 frequency classes. |
-| 3 | `figs/fig_p8_certificate.pdf` | The \(P_8\) certificate, including sampling times and weights. |
-| 4 | `figs/fig_scales.pdf` | Smallest certified weight and largest sampling time against \(q\). |
+| 1 | `figs/fig_status.pdf` | Status of the moduli $3 \leq q \leq 64$. |
+| 2 | `figs/fig_classes_q9.pdf` | The 28 pairs for $q=9$ and their 16 frequency classes. |
+| 3 | `figs/fig_p8_certificate.pdf` | The $P_8$ certificate, including sampling times and weights. |
+| 4 | `figs/fig_scales.pdf` | Smallest certified weight and largest sampling time against $q$. |
 
 ## 7. Reproducibility and Certification
 
@@ -181,17 +181,17 @@ All supplied sampling times are exact rational numbers of the form
 
 $$t_j = \frac{m_j}{100},$$
 
-where the integer numerators \(m_j\) are stored in the corresponding files under `times/`.
+where the integer numerators $m_j$ are stored in the corresponding files under `times/`.
 
 The floating-point weights produced during heuristic search are not used in the proofs. For each supplied time list, the verification programs reconstruct the relevant frequency system and use interval arithmetic to establish the required properties.
 
-The \(P_8\) certificate is checked using three independent approaches:
+The $P_8$ certificate is checked using three independent approaches:
 
 1. Python integer fixed-point interval arithmetic with outward rounding.
 2. Arb interval arithmetic.
 3. `mpmath.iv` interval arithmetic.
 
-The agreement of these implementations provides an independent consistency check on the reported \(P_8\) weights and numerical enclosures.
+The agreement of these implementations provides an independent consistency check on the reported $P_8$ weights and numerical enclosures.
 
 ### Checking repository integrity
 
